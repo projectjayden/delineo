@@ -1,38 +1,76 @@
-# Delineo: local simulation and research workflow
+# Delineo Use Cases — Semester Research Repository
 
-Run the existing JHU Delineo engine from PowerShell/Python without opening the website or starting a web server. This folder contains the experiment wrapper and analysis; the engine remains in the neighboring `../Simulation` checkout.
+**Authors:** Jayden Zhang & Xuanyi Wang (Delineo Use Cases Team)
 
-**Start with [the detailed workflow](docs/local-workflow.md).** See the [research plan](docs/experiment-plan.md), [project audit](docs/analysis-notes.md), and [validation record](docs/validation.md).
+This repository documents a semester-long research program that runs the [JHU Delineo](https://delineo.jhu.edu/) mobility epidemic engine **locally** (no website or web server) to stress-test methods from Chang et al., [*Mobility network models of COVID-19 explain inequities and inform reopening*](https://doi.org/10.1038/s41586-020-2923-3) (*Nature* 589, 2021). The wrapper in `scripts/delineo_local.py` imports the engine from the neighboring `../Simulation` checkout, blocks network calls, and exports reproducible CSVs and provenance.
 
-## Run now
+For setup details, output schemas, and pilot workflows, see **[docs/local-workflow.md](docs/local-workflow.md)**.
 
-The environment and teaching inputs have already been created on this machine. From this folder:
+---
 
-```powershell
-.\.venv\Scripts\python.exe scripts\delineo_local.py run --output runs\my-first-run
-.\.venv\Scripts\python.exe scripts\delineo_local.py run --config configs\teaching-dmp.json --output runs\my-first-dmp-run
+## Research progression (four stages)
+
+| Stage | Focus | Highlights |
+| --- | --- | --- |
+| **1 — Usage study** | Map how Delineo is used in practice vs. published experiments | Chang-gap replication, ideas deck (`docs/ideas-study.md`) |
+| **2 — Toy-world deep dive** | Occupancy caps, schedules, equal rotation on an 80-person synthetic world | 700+ CAP/DMP runs, validation tables (`docs/cap-deep-dive-methods.md`) |
+| **3 — Three-city upscaling** | Real U.S. zones (Barnsdall OK, Silver Spring MD, …) at city scale | Cross-city cap vs. lockdown synthesis (`docs/city-scale-upscaling-report.md`) |
+| **4 — Final capstone** | **5 U.S. cities**, **4 official DMP viruses** + **Delta/Omicron co-circulation**, **5 literature interventions** (*Science*, *Nature*, *PNAS*, *Nature Communications*, *Nature Human Behaviour*) | **~3,880+ validated local runs**, zero DMP fallbacks |
+
+---
+
+## Key deliverables
+
+| Asset | Path |
+| --- | --- |
+| Final presentation (15-min amalgamation) | [`docs/Delineo-Final-Capstone.pptx`](docs/Delineo-Final-Capstone.pptx) |
+| Final written report | [`docs/capstone-final-report.md`](docs/capstone-final-report.md) |
+| Three-city upscaling report | [`docs/city-scale-upscaling-report.md`](docs/city-scale-upscaling-report.md) |
+| CAP / DMP deep-dive methods | [`docs/cap-deep-dive-methods.md`](docs/cap-deep-dive-methods.md) |
+
+Slide notes, PDFs, and per-study result trees live under `docs/` and `results/` respectively.
+
+---
+
+## Quick start
+
+**Prerequisites:** Python 3.12, and `../Simulation` with `simulator/runner.py` (and DMP DB for `dmp_mode: required`).
+
+```bash
+cd delineo
+python -m venv .venv
+.venv/bin/pip install -r requirements-local-lock.txt
+
+# Smoke-test the offline runner (synthetic 40-person teaching fixture)
+.venv/bin/python scripts/delineo_local.py run --output runs/my-first-run
+
+# Unit tests (8 tests)
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
-Use a new output directory each time. The example uses 40 invented people, two venues and three simulated days. The first config uses simplified disease timelines; the second requires the local disease-progression database. Both execute the actual Delineo engine with network calls blocked. These examples are not calibrated Barnsdall simulations.
+On Windows, use `.venv\Scripts\python.exe` instead of `.venv/bin/python` (see [local-workflow.md](docs/local-workflow.md)).
 
-## Contents
+**Example study pipelines** (after data prep; see each report for full flags):
 
-| File | Purpose |
+```bash
+.venv/bin/python -u scripts/cap_deep_study.py prepare && .venv/bin/python -u scripts/cap_deep_study.py execute
+.venv/bin/python -u scripts/city_scale_study.py --zones 74 71 68
+.venv/bin/python -u scripts/capstone_study.py prepare && .venv/bin/python -u scripts/capstone_study.py execute
+```
+
+Generated run outputs go to `runs/`; large local inputs under `data/local/` — both are gitignored.
+
+---
+
+## Repository layout
+
+| Path | Purpose |
 | --- | --- |
-| `scripts/delineo_local.py` | Offline runner, validation, memory monitoring, provenance and CSV export |
-| `configs/teaching.json` | Small synthetic example with simplified progression |
-| `configs/teaching-dmp.json` | Example requiring local DMP progression |
-| `requirements-local-lock.txt` | Exact environment tested on Windows/Python 3.12.4 |
-| `requirements-local.txt` | Direct runner dependencies |
-| `docs/local-workflow.md` | Setup, execution, inputs, interpretation and repeated experiments |
-| `docs/experiment-plan.md` | Publication-oriented questions and study design |
-| `docs/chang-gap-study.md` | Chang et al. 2021 usage map and the two-hall experiment |
-| `delineo use_case-demo.ipynb` | Original analysis of hosted runs 187–196, preserved |
-| `xuanyi_jayden.pdf` | Original project presentation, preserved |
-| `requirements.txt` | Original notebook dependencies |
+| `scripts/delineo_local.py` | Offline runner, validation, memory limits, CSV export |
+| `scripts/*_study.py`, `analyze_*.py`, `build_*_deck.py` | Semester study drivers, analysis, and deck builders |
+| `configs/` | Experiment JSON (teaching pilots, CAP/DMP arms, capstone zones) |
+| `tests/` | Unit tests for the local wrapper |
+| `docs/` | Reports, methods, and presentation decks |
+| `results/` | Aggregated CSVs and figures per study |
 
-Generated inputs live in `data/local/` and outputs in `runs/`; both are ignored by Git. Local results have a different schema from website responses, so use the exported CSVs rather than substituting raw files into the original notebook.
-
-The likely requested reference is Chang et al., [Mobility network models of COVID-19 explain inequities and inform reopening](https://doi.org/10.1038/s41586-020-2923-3), Nature 589, 82–87 (2021; online November 2020). This identification is provisional. The plan draws on its experimental approach, without claiming a reproduction.
-
-Historical runs are exploratory: registered intervention labels and server metadata differ, and initial infections differ. A fixed-input, repeated-seed comparison on an invented two-hall population is in [docs/chang-gap-study.md](docs/chang-gap-study.md). It is a methods study, not a calibrated city result.
+Historical notebook (`delineo use_case-demo.ipynb`) and early slides (`xuanyi_jayden.pdf`) are preserved for context.

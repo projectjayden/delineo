@@ -1,0 +1,57 @@
+{
+  "total_verified_runs": 995,
+  "breakdown": {
+    "cap_deep_main_ensemble": 700,
+    "cap_deep_controls": 4,
+    "cap_deep_multi_schedule_sensitivity": 200,
+    "cap_deep_equal_rotation_sensitivity": 60,
+    "prior_week_cap_dmp_ensemble": 30,
+    "prior_week_cap_dmp_zero_control": 1,
+    "excluded_failed_startup_dirs": [
+      "baseline-201",
+      "baseline-202",
+      "baseline-203",
+      "baseline-204",
+      "baseline-205",
+      "baseline-206"
+    ]
+  },
+  "integrity_checks": {
+    "all_manifests_complete": true,
+    "all_dmp_mode_required": true,
+    "total_fallback_timelines_across_all_995_runs": 0,
+    "all_dmp_counts_equal_ever_infected": true,
+    "all_home_plus_poi_equal_secondary_every_day": true,
+    "all_80_people_placed_once_per_hour": true,
+    "matched_person_hours_verified": true,
+    "zero_seed_42d_control_max_infected": 0,
+    "replay101_21d_equals_prior_week_exact": true,
+    "replay101_42d_first_21d_equals_21d_exact": true,
+    "repeat201_states_csv_exact": true,
+    "repeat201_parsed_simdata_json_exact": true,
+    "repeat201_parsed_patterns_json_exact": true
+  },
+  "provenance": {
+    "engine_git_commit": [
+      "693e98c1391ae5878bdd869f5b1314ea927d5dc3"
+    ],
+    "engine_working_tree_dirty": [
+      ""
+    ],
+    "dmp_db_sha256": [
+      "d06cacc8783088a69fad4bb017ecb4e4fdbc9620d616f33606446a9ba5d2a3ef"
+    ],
+    "seed_metadata_note": "Upstream runner.py writes random_seed_behavior='deterministic:0' whenever randseed=False, even when an explicit nonzero random_seed is passed. Actual per-run seeds (101-110 and 201-300) are verified in manifest.json and config.json and seed both Python random and NumPy RNGs.",
+    "snapshot_timing_note": "On the single timestep a secondary infection occurs, _vectorized_transmission writes integer state 3 (INFECTED|INFECTIOUS) to simdata.json.gz before the next hour's update_people_states sets state 1 (INFECTED). Transmission physics uses store.pstate, so newly infected people do NOT shed during their sampled DMP latent window. Biological compartment columns strip this 1-hour snapshot artifact."
+  },
+  "dmp_machine_59_summary": {
+    "latent_mean_days": 5.0044,
+    "latent_median_days": 5.0007,
+    "infectious_all_mean_days": 9.3298,
+    "infectious_symp_mean_days": 9.0104,
+    "infectious_asymp_mean_days": 10.3195,
+    "hosp_fraction": 0.1336,
+    "icu_fraction": 0.0509,
+    "deceased_fraction": 0.0158
+  }
+}

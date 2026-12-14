@@ -1,0 +1,32 @@
+{
+  "n_schedules": 4,
+  "n_epidemic_seeds_per_schedule": 10,
+  "between_schedule_sd_of_lead": 2.82,
+  "mean_within_schedule_sd": 36.3,
+  "schedules": [
+    {
+      "arm": "cap40_daily_lottery",
+      "cap_mean": 253.2,
+      "lead_vs_unif40": 74.1,
+      "within_sd": 25.9
+    },
+    {
+      "arm": "cap40_daily_sched2",
+      "cap_mean": 254.9,
+      "lead_vs_unif40": 72.4,
+      "within_sd": 39.8
+    },
+    {
+      "arm": "cap40_daily_sched3",
+      "cap_mean": 256.6,
+      "lead_vs_unif40": 70.7,
+      "within_sd": 39.7
+    },
+    {
+      "arm": "cap40_daily_sched4",
+      "cap_mean": 259.8,
+      "lead_vs_unif40": 67.5,
+      "within_sd": 39.8
+    }
+  ]
+}

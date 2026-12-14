@@ -43,6 +43,7 @@ def validate(config, pap, patterns):
     allowed = {"czone_id", "length", "random_seed", "randseed", "initial_infected_count",
                "initial_infected_ids", "disease_name", "variants", "dmp_mode", "interventions",
                "aggregate_transmission", "area_aware_ventilation", "ventilation_coeff",
+               "fractional_dwell",
                "external_foi", "external_prevalence", "external_emit_factor", "disabled_poi_ids",
                "seed_age_spread_days", "model_path_by_variant", "matrix_csv_by_variant"}
     if set(config) - allowed:
@@ -62,6 +63,8 @@ def validate(config, pap, patterns):
     for name in ("randseed", "aggregate_transmission", "area_aware_ventilation", "external_foi"):
         if type(config.get(name)) is not bool:
             raise ValueError(f"{name} must be explicitly true or false")
+    if "fractional_dwell" in config and type(config.get("fractional_dwell")) is not bool:
+        raise ValueError("fractional_dwell must be explicitly true or false")
     if not config["aggregate_transmission"]:
         raise ValueError("This workflow requires aggregate_transmission=true for incidence output")
     for name in ("ventilation_coeff", "external_prevalence", "external_emit_factor", "seed_age_spread_days"):
@@ -119,6 +122,15 @@ def validate(config, pap, patterns):
                     seen.add(pid)
         if seen != set(people):
             raise ValueError(f"Incomplete population movement frame at {t}")
+        minutes_map = frame.get("minutes")
+        if minutes_map is not None:
+            if not isinstance(minutes_map, dict):
+                raise ValueError(f"minutes at {t} must be a dict")
+            for pid, mins in minutes_map.items():
+                if pid not in people:
+                    raise ValueError(f"Unknown person {pid} in minutes at {t}")
+                if type(mins) is not int or not 1 <= mins <= 60:
+                    raise ValueError(f"minutes for person {pid} at {t} must be integer in 1..60")
 
 
 def fixture(target):

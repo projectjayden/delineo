@@ -62,6 +62,20 @@ class InputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite"):
             local.validate(self.config, self.pap, self.patterns)
 
+    def test_fractional_dwell_flag_and_minutes_validated(self):
+        cfg = copy.deepcopy(self.config)
+        cfg["fractional_dwell"] = True
+        pat = copy.deepcopy(self.patterns)
+        pat["60"]["minutes"] = {"0": 25}
+        local.validate(cfg, self.pap, pat)
+        cfg["fractional_dwell"] = "yes"
+        with self.assertRaisesRegex(ValueError, "fractional_dwell"):
+            local.validate(cfg, self.pap, pat)
+        cfg["fractional_dwell"] = True
+        pat["60"]["minutes"] = {"0": 0}
+        with self.assertRaisesRegex(ValueError, "1\\.\\.60"):
+            local.validate(cfg, self.pap, pat)
+
 
 if __name__ == "__main__":
     unittest.main()

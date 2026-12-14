@@ -1,0 +1,25 @@
+{
+  "completed_utc": "2026-12-05T20:35:57.310360+00:00",
+  "engine_git": {
+    "commit": "369f3c430656d2484f3bb339ffabcbc73aa7c21e",
+    "status": ""
+  },
+  "dmp_db_sha256": "d06cacc8783088a69fad4bb017ecb4e4fdbc9620d616f33606446a9ba5d2a3ef",
+  "inputs_sha256": {
+    "zone29_desmoines.bulk": "5d7ed7de2439b0518b7fdc50910273242759a1ac5983edf1c05344bea382dfc7",
+    "zone32_havre.bulk": "c7645d2adb2d0956a424f57130b2180d473525601dceb40845ee779c5362a1aa",
+    "zone68.bulk": "207d532f283c12a99dd1f01ea02ffde9106c3c8c891ecc761156af2857ef8b5f",
+    "zone71.bulk": "f39b8b1254de51316e81926e158e3e469c482d923e899cb17140c4d851131742",
+    "zone74.bulk": "e5427cf8f7929952a052bbe22c104354f82c263a19da4e64e97e787ce848df69"
+  },
+  "total_soa_runs": 920,
+  "total_cocirc_runs": 90,
+  "total_validated_runs": 1010,
+  "total_fallback_timelines": 0,
+  "measles_state_mapping_patched": [
+    "Exposed->INFECTED",
+    "Infectious_Presymptomatic->INFECTIOUS"
+  ],
+  "elapsed_seconds": 1831.01,
+  "peak_rss_mib": 292.0
+}

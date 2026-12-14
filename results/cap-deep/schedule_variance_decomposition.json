@@ -1,0 +1,72 @@
+{
+  "day21": {
+    "n_schedules": 6,
+    "n_epidemic_seeds_per_schedule": 20,
+    "cap20_schedule_means": [
+      18.0,
+      17.35,
+      17.85,
+      18.8,
+      16.8,
+      18.05
+    ],
+    "uniform20_schedule_means": [
+      28.2,
+      28.3,
+      25.45,
+      31.4,
+      26.25,
+      26.85
+    ],
+    "diff_schedule_means": [
+      10.2,
+      10.95,
+      7.6,
+      12.6,
+      9.45,
+      8.8
+    ],
+    "grand_mean_cap20": 17.808,
+    "grand_mean_uniform20": 27.742,
+    "grand_mean_diff": 9.933,
+    "sd_of_schedule_means_cap20": 0.679,
+    "mean_within_schedule_sd_cap20": 4.572,
+    "sd_of_schedule_means_diff": 1.742,
+    "mean_within_schedule_sd_diff": 6.642
+  },
+  "day42": {
+    "n_schedules": 6,
+    "n_epidemic_seeds_per_schedule": 20,
+    "cap20_schedule_means": [
+      28.2,
+      25.3,
+      27.25,
+      27.6,
+      25.0,
+      27.8
+    ],
+    "uniform20_schedule_means": [
+      47.0,
+      49.5,
+      47.0,
+      49.05,
+      47.45,
+      49.1
+    ],
+    "diff_schedule_means": [
+      18.8,
+      24.2,
+      19.75,
+      21.45,
+      22.45,
+      21.3
+    ],
+    "grand_mean_cap20": 26.858,
+    "grand_mean_uniform20": 48.183,
+    "grand_mean_diff": 21.325,
+    "sd_of_schedule_means_cap20": 1.362,
+    "mean_within_schedule_sd_cap20": 7.348,
+    "sd_of_schedule_means_diff": 1.919,
+    "mean_within_schedule_sd_diff": 7.81
+  }
+}

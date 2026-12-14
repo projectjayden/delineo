@@ -1,0 +1,152 @@
+{
+  "cap40_native": {
+    "omicron_share_shift_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 191.95,
+      "trt_mean": 145.34,
+      "mean_diff": 46.61,
+      "ci95_low": -37.46,
+      "ci95_high": 148.38,
+      "pct_reduction": 24.28,
+      "pct_ci95_low": -35.9,
+      "pct_ci95_high": 54.59,
+      "trt_lower_seeds": 9,
+      "ties": 1,
+      "trt_higher_seeds": 5
+    },
+    "any_sec_drop_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 304.73,
+      "trt_mean": 19.87,
+      "mean_diff": 284.87,
+      "ci95_low": 158.73,
+      "ci95_high": 414.53,
+      "pct_reduction": 93.48,
+      "pct_ci95_low": 89.61,
+      "pct_ci95_high": 96.59,
+      "trt_lower_seeds": 12,
+      "ties": 2,
+      "trt_higher_seeds": 1
+    }
+  },
+  "lock40": {
+    "omicron_share_shift_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 146.19,
+      "trt_mean": 145.34,
+      "mean_diff": 0.85,
+      "ci95_low": -42.7,
+      "ci95_high": 59.72,
+      "pct_reduction": 0.58,
+      "pct_ci95_low": -50.86,
+      "pct_ci95_high": 30.65,
+      "trt_lower_seeds": 6,
+      "ties": 1,
+      "trt_higher_seeds": 8
+    },
+    "any_sec_drop_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 304.73,
+      "trt_mean": 299.93,
+      "mean_diff": 4.8,
+      "ci95_low": -111.6,
+      "ci95_high": 118.6,
+      "pct_reduction": 1.58,
+      "pct_ci95_low": -55.78,
+      "pct_ci95_high": 31.6,
+      "trt_lower_seeds": 8,
+      "ties": 1,
+      "trt_higher_seeds": 6
+    }
+  },
+  "selfiso50": {
+    "omicron_share_shift_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 123.46,
+      "trt_mean": 145.34,
+      "mean_diff": -21.88,
+      "ci95_low": -55.12,
+      "ci95_high": 7.74,
+      "pct_reduction": -17.72,
+      "pct_ci95_low": -46.03,
+      "pct_ci95_high": 8.19,
+      "trt_lower_seeds": 6,
+      "ties": 1,
+      "trt_higher_seeds": 8
+    },
+    "any_sec_drop_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 304.73,
+      "trt_mean": 233.6,
+      "mean_diff": 71.13,
+      "ci95_low": -7.27,
+      "ci95_high": 161.33,
+      "pct_reduction": 23.34,
+      "pct_ci95_low": -3.43,
+      "pct_ci95_high": 46.19,
+      "trt_lower_seeds": 9,
+      "ties": 1,
+      "trt_higher_seeds": 5
+    }
+  },
+  "selfiso80": {
+    "omicron_share_shift_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 130.95,
+      "trt_mean": 145.34,
+      "mean_diff": -14.39,
+      "ci95_low": -43.74,
+      "ci95_high": 15.85,
+      "pct_reduction": -10.99,
+      "pct_ci95_low": -35.75,
+      "pct_ci95_high": 14.05,
+      "trt_lower_seeds": 6,
+      "ties": 0,
+      "trt_higher_seeds": 9
+    },
+    "any_sec_drop_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 304.73,
+      "trt_mean": 116.47,
+      "mean_diff": 188.27,
+      "ci95_low": 92.6,
+      "ci95_high": 291.6,
+      "pct_reduction": 61.78,
+      "pct_ci95_low": 48.27,
+      "pct_ci95_high": 71.87,
+      "trt_lower_seeds": 13,
+      "ties": 0,
+      "trt_higher_seeds": 2
+    }
+  },
+  "mask50": {
+    "omicron_share_shift_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 156.42,
+      "trt_mean": 145.34,
+      "mean_diff": 11.08,
+      "ci95_low": -16.6,
+      "ci95_high": 41.9,
+      "pct_reduction": 7.08,
+      "pct_ci95_low": -11.88,
+      "pct_ci95_high": 23.27,
+      "trt_lower_seeds": 7,
+      "ties": 0,
+      "trt_higher_seeds": 8
+    },
+    "any_sec_drop_vs_base": {
+      "n_pairs": 15,
+      "ref_mean": 304.73,
+      "trt_mean": 59.4,
+      "mean_diff": 245.33,
+      "ci95_low": 132.33,
+      "ci95_high": 361.33,
+      "pct_reduction": 80.51,
+      "pct_ci95_low": 69.35,
+      "pct_ci95_high": 90.22,
+      "trt_lower_seeds": 14,
+      "ties": 0,
+      "trt_higher_seeds": 1
+    }
+  }
+}

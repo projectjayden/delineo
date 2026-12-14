@@ -1,0 +1,4 @@
+arm,n,mean_secondary,min_secondary,max_secondary,extinct,mean_home,mean_poi,mean_small_hall,mean_large_hall,mean_dense_group_secondary,mean_sparse_group_secondary,mean_first_infectious_day
+baseline,10,47.3,43,56,0,23.2,24.1,20.9,3.2,37.6,9.7,4.65
+cap20,10,11.5,10,14,0,7.6,3.9,3.1,0.8,7.0,4.5,4.65
+uniform,10,26.4,23,32,0,17.0,9.4,7.8,1.6,20.0,6.4,4.65

@@ -1,0 +1,101 @@
+{
+  "id": 59,
+  "name": "COVID-19 | variant=Delta | Vaccination Status=Unvaccinated",
+  "disease_name": "COVID-19",
+  "variant": "Delta",
+  "model_path": "variant.Delta.general",
+  "demographics": "{\"Vaccination Status\": \"Unvaccinated\"}",
+  "time_unit_in_database": "days",
+  "edges": [
+    {
+      "source": "Infected",
+      "target": "Infectious_Asymptomatic",
+      "probability": 0.25,
+      "mean_days": 5,
+      "std_dev_days": 1.5,
+      "distribution": "triangular",
+      "min_days": 3.0,
+      "max_days": 7.0
+    },
+    {
+      "source": "Infected",
+      "target": "Infectious_Symptomatic",
+      "probability": 0.75,
+      "mean_days": 5,
+      "std_dev_days": 1.5,
+      "distribution": "triangular",
+      "min_days": 3.0,
+      "max_days": 7.0
+    },
+    {
+      "source": "Infectious_Asymptomatic",
+      "target": "Recovered",
+      "probability": 1.0,
+      "mean_days": 10,
+      "std_dev_days": 2.0,
+      "distribution": "triangular",
+      "min_days": 7.0,
+      "max_days": 14.0
+    },
+    {
+      "source": "Infectious_Symptomatic",
+      "target": "Hospitalized",
+      "probability": 0.18,
+      "mean_days": 9,
+      "std_dev_days": 2.0,
+      "distribution": "triangular",
+      "min_days": 6.0,
+      "max_days": 12.0
+    },
+    {
+      "source": "Infectious_Symptomatic",
+      "target": "Recovered",
+      "probability": 0.82,
+      "mean_days": 9,
+      "std_dev_days": 2.0,
+      "distribution": "triangular",
+      "min_days": 6.0,
+      "max_days": 12.0
+    },
+    {
+      "source": "Hospitalized",
+      "target": "ICU",
+      "probability": 0.35,
+      "mean_days": 7,
+      "std_dev_days": 2.5,
+      "distribution": "triangular",
+      "min_days": 4.0,
+      "max_days": 10.0
+    },
+    {
+      "source": "Hospitalized",
+      "target": "Recovered",
+      "probability": 0.65,
+      "mean_days": 7,
+      "std_dev_days": 2.5,
+      "distribution": "triangular",
+      "min_days": 4.0,
+      "max_days": 10.0
+    },
+    {
+      "source": "ICU",
+      "target": "Recovered",
+      "probability": 0.65,
+      "mean_days": 14,
+      "std_dev_days": 4.0,
+      "distribution": "triangular",
+      "min_days": 10.0,
+      "max_days": 21.0
+    },
+    {
+      "source": "ICU",
+      "target": "Deceased",
+      "probability": 0.35,
+      "mean_days": 14,
+      "std_dev_days": 4.0,
+      "distribution": "triangular",
+      "min_days": 10.0,
+      "max_days": 21.0
+    }
+  ]
+}

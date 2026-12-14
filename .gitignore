@@ -6,3 +6,13 @@ data/local/
 delineo_exports/
 .ipynb_checkpoints/
 tmp/
+
+# OS / editor junk
+.DS_Store
+~$*
+
+# Large generated binaries (delineo_exports.zip may remain in history if already tracked)
+*.bulk
+*.npy
+*.pyc
+delineo_exports.zip

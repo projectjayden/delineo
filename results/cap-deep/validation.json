@@ -1,0 +1,141 @@
+{
+  "validated_42day_runs_total": 904,
+  "reused_cap_deep_main_ensemble_runs": 700,
+  "reused_cap_deep_control_runs": 4,
+  "newly_executed_schedule_sensitivity_runs": 200,
+  "prior_week_21day_runs_cross_checked_separately": 31,
+  "excluded_failed_startup_attempts_dir": "runs/cap-deep/failed-memory-check (6 aborted pre-worker RAM-guard folders)",
+  "all_manifests_complete": true,
+  "all_dmp_mode_required": true,
+  "total_fallback_timelines_across_all_runs": 0,
+  "exact_dmp_equals_ever_infected_all_runs": true,
+  "exact_home_plus_poi_equals_secondary_every_day_all_runs": true,
+  "exact_80_unique_people_per_hour_all_bundles": true,
+  "matched_venue_person_hours_verified": true,
+  "venue_listed_capacity_unset_no_double_cap": true,
+  "zero_seed_control_uninfected_all_1008_hours": true,
+  "replay_baseline_101_21d_parsed_json_exact": true,
+  "horizon_extension_101_42d_first_504_hours_parsed_json_exact": true,
+  "repeat_baseline_201_42d_parsed_json_exact": true,
+  "snapshot_flag3_acquisition_artifact_documented_and_stripped": true,
+  "upstream_seed_metadata_note": "result.json records random_seed_behavior='deterministic:0' whenever randseed=False, even when an explicit nonzero random_seed is supplied. Verified manifest.json and config.json carry exact per-run seeds (201-300, 101, 0), and distinct seeds produce distinct reproducible trajectories while identical seeds match bit-for-bit.",
+  "engine_git_commit": [
+    "693e98c1391ae5878bdd869f5b1314ea927d5dc3"
+  ],
+  "engine_git_dirty": [
+    ""
+  ],
+  "dmp_db_sha256": [
+    "d06cacc8783088a69fad4bb017ecb4e4fdbc9620d616f33606446a9ba5d2a3ef"
+  ],
+  "prior_week_seeds_101_110_summary": {
+    "baseline": {
+      "n_seeds": 10,
+      "seeds": "101-110 (prior week, kept separate)",
+      "mean_day21": 47.3,
+      "sd_day21": 4.001,
+      "min_max": [
+        43,
+        56
+      ]
+    },
+    "cap20": {
+      "n_seeds": 10,
+      "seeds": "101-110 (prior week, kept separate)",
+      "mean_day21": 11.5,
+      "sd_day21": 1.78,
+      "min_max": [
+        10,
+        14
+      ]
+    },
+    "uniform": {
+      "n_seeds": 10,
+      "seeds": "101-110 (prior week, kept separate)",
+      "mean_day21": 26.4,
+      "sd_day21": 2.633,
+      "min_max": [
+        23,
+        32
+      ]
+    }
+  },
+  "schedule_sensitivity_variance_decomposition": {
+    "day21": {
+      "n_schedules": 6,
+      "n_epidemic_seeds_per_schedule": 20,
+      "cap_schedule_means_range": [
+        16.8,
+        18.8
+      ],
+      "cap_between_schedule_sd_of_means": 0.679,
+      "uniform_schedule_means_range": [
+        25.45,
+        31.4
+      ],
+      "uniform_between_schedule_sd_of_means": 2.106,
+      "diff_schedule_means_range": [
+        7.6,
+        12.6
+      ],
+      "diff_grand_mean_across_6_schedules": 9.933,
+      "diff_between_schedule_sd_of_means": 1.742,
+      "diff_mean_within_schedule_epidemic_sd": 6.642,
+      "schedules_where_cap_mean_beats_uniform_mean": 6
+    },
+    "day42": {
+      "n_schedules": 6,
+      "n_epidemic_seeds_per_schedule": 20,
+      "cap_schedule_means_range": [
+        25.0,
+        28.2
+      ],
+      "cap_between_schedule_sd_of_means": 1.362,
+      "uniform_schedule_means_range": [
+        47.0,
+        49.5
+      ],
+      "uniform_between_schedule_sd_of_means": 1.154,
+      "diff_schedule_means_range": [
+        18.8,
+        24.2
+      ],
+      "diff_grand_mean_across_6_schedules": 21.325,
+      "diff_between_schedule_sd_of_means": 1.919,
+      "diff_mean_within_schedule_epidemic_sd": 7.81,
+      "schedules_where_cap_mean_beats_uniform_mean": 6
+    }
+  },
+  "within_arm_correlations": {
+    "baseline": {
+      "sample_unit": "n=100 independent simulation seeds within single policy arm (unpooled)",
+      "pearson_r_poi_vs_home_day21": 0.048,
+      "pearson_r_poi_vs_home_day42": 0.396,
+      "pearson_r_index0_infectious_hall_hours_vs_small_hall_infections_day21": 0.035
+    },
+    "cap20": {
+      "sample_unit": "n=100 independent simulation seeds within single policy arm (unpooled)",
+      "pearson_r_poi_vs_home_day21": -0.263,
+      "pearson_r_poi_vs_home_day42": -0.163,
+      "pearson_r_index0_infectious_hall_hours_vs_small_hall_infections_day21": 0.098
+    },
+    "uniform20": {
+      "sample_unit": "n=100 independent simulation seeds within single policy arm (unpooled)",
+      "pearson_r_poi_vs_home_day21": 0.061,
+      "pearson_r_poi_vs_home_day42": 0.112,
+      "pearson_r_index0_infectious_hall_hours_vs_small_hall_infections_day21": 0.087
+    },
+    "lottery_cap20": {
+      "sample_unit": "n=100 independent simulation seeds within single policy arm (unpooled)",
+      "pearson_r_poi_vs_home_day21": 0.44,
+      "pearson_r_poi_vs_home_day42": 0.577,
+      "pearson_r_index0_infectious_hall_hours_vs_small_hall_infections_day21": 0.023
+    },
+    "lottery_uniform20": {
+      "sample_unit": "n=100 independent simulation seeds within single policy arm (unpooled)",
+      "pearson_r_poi_vs_home_day21": 0.464,
+      "pearson_r_poi_vs_home_day42": 0.141,
+      "pearson_r_index0_infectious_hall_hours_vs_small_hall_infections_day21": 0.157
+    }
+  }
+}

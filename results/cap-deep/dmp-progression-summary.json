@@ -1,0 +1,63 @@
+{
+  "note": "Individual disease-progression draws from DMP state machine 59 (NOT epidemic simulations).",
+  "n_individual_samples": 50000,
+  "rng_seed": 20261117,
+  "analytical": {
+    "latent_days": {
+      "dist": "Triangular(3, mode=5, 7)",
+      "mode": 5.0,
+      "true_mean": 5.0
+    },
+    "symptomatic_infectious_days": {
+      "branch_prob": 0.75,
+      "dist": "Triangular(6, mode=9, 12)",
+      "mode": 9.0,
+      "true_mean": 9.0
+    },
+    "asymptomatic_infectious_days": {
+      "branch_prob": 0.25,
+      "dist": "Triangular(7, mode=10, 14)",
+      "mode": 10.0,
+      "true_mean": 10.3333
+    },
+    "unconditional_infectious_true_mean_days": 9.3333,
+    "hospital_stay_days": {
+      "cond_prob_given_symp": 0.18,
+      "uncond_prob": 0.135,
+      "dist": "Triangular(4, mode=7, 10)",
+      "mode": 7.0,
+      "true_mean": 7.0
+    },
+    "icu_stay_days": {
+      "cond_prob_given_hosp": 0.35,
+      "uncond_prob": 0.04725,
+      "dist": "Triangular(10, mode=14, 21)",
+      "mode": 14.0,
+      "true_mean": 15.0
+    },
+    "deceased_uncond_prob": 0.016538
+  },
+  "empirical_50k": {
+    "latent_mean_days": 4.9992,
+    "latent_median_days": 4.9976,
+    "latent_q025_q975": [
+      3.461,
+      6.554
+    ],
+    "infectious_mean_days": 9.3285,
+    "infectious_median_days": 9.2572,
+    "infectious_q025_q975": [
+      6.769,
+      12.327
+    ],
+    "hospital_stay_mean_days": 7.0076,
+    "icu_stay_mean_days": 15.0296,
+    "pathway_Shares": {
+      "Infected -> Infectious_Symptomatic -> Recovered": 0.61962,
+      "Infected -> Infectious_Asymptomatic -> Recovered": 0.24916,
+      "Infected -> Infectious_Symptomatic -> Hospitalized -> Recovered": 0.08486,
+      "Infected -> Infectious_Symptomatic -> Hospitalized -> ICU -> Recovered": 0.03092,
+      "Infected -> Infectious_Symptomatic -> Hospitalized -> ICU -> Deceased": 0.01544
+    }
+  }
+}

@@ -1,0 +1,7 @@
+day,reference_arm,treatment_arm,n_seeds,ref_mean,trt_mean,mean_diff_ref_minus_trt,median_diff,sd_diff,mcse_diff,ci95_diff_low,ci95_diff_high,q025_diff,q975_diff,min_diff,max_diff,pct_reduction_vs_ref_mean,ci95_pct_low,ci95_pct_high,trt_strictly_lower_seeds,ties,trt_higher_seeds
+21,equal_uniform20,equal_cap20,20,24.9,21.15,3.75,3.5,5.5619,1.2437,1.4,6.1,-4.05,13.525,-5.0,14.0,15.06,5.81,24.07,13,2,5
+21,equal_baseline,equal_cap20,20,46.0,21.15,24.85,27.0,8.1517,1.8228,21.35,28.3,10.475,37.625,10.0,40.0,54.02,47.61,60.15,20,0,0
+21,equal_baseline,equal_uniform20,20,46.0,24.9,21.1,21.0,5.866,1.3117,18.55,23.55,10.325,30.575,7.0,32.0,45.87,41.29,50.61,20,0,0
+42,equal_uniform20,equal_cap20,20,45.65,43.25,2.4,0.0,8.2488,1.8445,-0.85,6.15,-9.525,21.825,-10.0,28.0,5.26,-1.82,13.4,9,6,5
+42,equal_baseline,equal_cap20,20,63.65,43.25,20.4,20.0,12.2191,2.7323,15.2987,25.65,-1.15,43.4,-4.0,51.0,32.05,25.37,38.95,19,0,1
+42,equal_baseline,equal_uniform20,20,63.65,45.65,18.0,20.5,10.7115,2.3952,13.25,22.4,-4.0,32.675,-4.0,36.0,28.28,22.27,33.36,18,0,2

@@ -1,0 +1,71 @@
+{
+  "machine_id": 59,
+  "name": "COVID-19 | variant=Delta | Vaccination Status=Unvaccinated",
+  "model_path": "variant.Delta.general",
+  "n_standalone_samples": 10000,
+  "note": "Standalone individual progression draws from Machine 59; NOT epidemic simulations.",
+  "exact_path_probabilities": {
+    "asymptomatic_to_recovered": 0.25,
+    "symptomatic_to_recovered_no_hosp": 0.615,
+    "symptomatic_hosp_to_recovered_no_icu": 0.08775,
+    "symptomatic_hosp_icu_to_recovered": 0.0307125,
+    "symptomatic_hosp_icu_to_deceased": 0.0165375,
+    "ever_hospitalized": 0.135,
+    "ever_icu": 0.04725,
+    "infection_fatality_prob": 0.0165375
+  },
+  "exact_triangular_moments_days": {
+    "Infected_to_IA": {
+      "min": 3.0,
+      "mode": 5.0,
+      "max": 7.0,
+      "true_mean": 5.0,
+      "Note": "symmetric"
+    },
+    "Infected_to_IS": {
+      "min": 3.0,
+      "mode": 5.0,
+      "max": 7.0,
+      "true_mean": 5.0,
+      "Note": "symmetric"
+    },
+    "IA_to_Recovered": {
+      "min": 7.0,
+      "mode": 10.0,
+      "max": 14.0,
+      "true_mean": 10.3333,
+      "Note": "asymmetric; DB mean_time=10 is triangular mode, true mean=10.3333"
+    },
+    "IS_to_Recovered_or_Hosp": {
+      "min": 6.0,
+      "mode": 9.0,
+      "max": 12.0,
+      "true_mean": 9.0,
+      "Note": "symmetric"
+    },
+    "Hosp_to_ICU_or_Recovered": {
+      "min": 4.0,
+      "mode": 7.0,
+      "max": 10.0,
+      "true_mean": 7.0,
+      "Note": "symmetric"
+    },
+    "ICU_to_Recovered_or_Deceased": {
+      "min": 10.0,
+      "mode": 14.0,
+      "max": 21.0,
+      "true_mean": 15.0,
+      "Note": "asymmetric; DB mean_time=14 is triangular mode, true mean=15.0"
+    }
+  },
+  "empirical_sample_summary": {
+    "latent_mean_days": 5.0044,
+    "latent_median_days": 5.0007,
+    "infectious_all_mean_days": 9.3298,
+    "infectious_symp_mean_days": 9.0104,
+    "infectious_asymp_mean_days": 10.3195,
+    "hosp_fraction": 0.1336,
+    "icu_fraction": 0.0509,
+    "deceased_fraction": 0.0158
+  }
+}

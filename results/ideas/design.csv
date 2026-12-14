@@ -1,0 +1,20 @@
+arm,world,person_hours,peak_small,peak_large,note
+baseline,halls,1408,40,40,"Both halls, full peaks."
+cap_both,halls,640,8,8,20% cap in both halls. Overflow stays home.
+uniform,halls,640,18,18,"Same person-hours removed as cap_both, spread across the day."
+cap_home,halls,1024,8,40,Small hall capped. Overflow stays home. Large hall unchanged.
+cap_switch,halls,1408,8,72,Small hall capped. Overflow joins the large hall that hour.
+cap_defer,halls,1408,22,40,Small hall capped. Each denied peak visit is rebooked onto a later quiet hour.
+curfew,halls,448,8,8,Peak hours are empty in both halls. Quiet hours stay open.
+split,halls,1408,20,20,Same person-hours as baseline. Each hall's crowd is split so the peak is 20.
+cap_day2,halls,832,40,40,Baseline on day 1. Both-hall cap from hour 24.
+cap_day3,halls,1024,40,40,Baseline on days 1-2. Both-hall cap from hour 48.
+vent,halls,1408,40,40,"Baseline movement. Small hall area set to 1000 m², matching the large hall's ventilation."
+vax,halls,1408,40,40,"Baseline movement. Vaccine fraction 0.5 from hour 0. The engine assigns it by a fixed threshold shuffle, not by hall."
+close,halls,1408,40,40,Small hall closed all four days. Those visits stay home.
+ext_base,halls,1408,40,40,"Baseline movement plus outside infectious visitors. f_j=0.5, prevalence=0.05."
+ext_cap,halls,640,8,8,"Both-hall cap, same outside introductions as ext_base."
+both_full,skip,1408,40,40,Two identical 50 m² halls. Both groups keep the full schedule.
+one_skips,skip,928,40,8,Must-attend group keeps the full schedule. The other group stays home at peaks.
+long,dwell,512,16,0,16 people together for 8 hours in an 80 m² room.
+short,dwell,512,16,0,"Same room and occupancy of 16, but each person stays one hour. Eight cohorts."
